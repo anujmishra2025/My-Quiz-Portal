@@ -1,0 +1,103 @@
+:root {
+    --primary: #6366f1;
+    --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+body {
+    background: var(--bg-gradient);
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* Background Animated Orbs */
+.background-circles .circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: -1;
+    animation: float 10s infinite alternate;
+}
+.circle:nth-child(1) { width: 300px; height: 300px; top: -100px; left: -50px; }
+.circle:nth-child(2) { width: 200px; height: 200px; bottom: -50px; right: -50px; animation-delay: 2s; }
+
+@keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(40px); }
+}
+
+.quiz-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    width: 500px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.progress-container {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+.quiz-header { padding: 2rem; }
+
+.timer {
+    text-align: right;
+    font-weight: 600;
+    color: #ef4444;
+    margin-bottom: 10px;
+}
+
+h2 { margin-bottom: 1.5rem; color: #1e293b; text-align: center; font-size: 1.2rem; min-height: 50px; }
+
+.options-container { display: grid; gap: 12px; }
+
+.option {
+    padding: 15px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    background: white;
+}
+
+.option:hover { border-color: var(--primary); background: #f8fafc; }
+
+.option.selected {
+    border-color: var(--primary);
+    background-color: #eef2ff;
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.2);
+}
+
+.option input { display: none; }
+.option label { cursor: pointer; width: 100%; margin-left: 10px; color: #334155; font-weight: 500; }
+
+button {
+    width: 100%;
+    padding: 20px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover { background: #4f46e5; }
